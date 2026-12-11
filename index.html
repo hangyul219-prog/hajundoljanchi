@@ -358,28 +358,45 @@ function intro() {
   // 펼친 자리 [x, y, 각도] (화면 가운데 기준 비율). 마지막(10개월)이 가운데 맨 위
   const spot = [[-.28, -.34, -8], [.02, -.36, 5], [.30, -.33, -4], [-.21, -.14, 6], [.27, -.12, -7], [-.30, .07, -5],
     [.29, .08, 8], [-.25, .27, 4], [.04, .29, -6], [.31, .26, 5], [0, -.03, -2]];
-  const ease = 'cubic-bezier(.2,.7,.2,1)';
-  const anims = [...box.querySelectorAll('.print')].flatMap((el, i) => {
-    const r = ((i * 37) % 13) - 6, [x, y, a] = spot[i];
-    return [el.animate([
-      { opacity: 0, transform: `translate(0,-36px) rotate(${r - 8}deg) scale(1.1)` },
-      { opacity: 1, transform: `translate(0,0) rotate(${r}deg) scale(1)` }],
-      { duration: 480, delay: i * 140, easing: ease, fill: 'forwards' }),
-    el.animate([
-      { transform: `translate(0,0) rotate(${r}deg)` },
-      { transform: `translate(${x * W}px,${(y * .84 + .015) * H}px) rotate(${a}deg)` }],
-      { duration: 1000, delay: 1900 + i * 35, easing: ease, fill: 'forwards' })];
+  const ease = 'cubic-bezier(.2,0,0,1)', size = box.querySelector('.print').offsetWidth;
+  const els = [...box.querySelectorAll('.print')];
+  // 탁자 전체가 아주 천천히 다가오는 느낌
+  box.animate([{ transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 5200, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  // 추억의 사진: 신생아부터 한 장씩 탁자 위에 내려놓이고, 빛바랜 색에서 천천히 현상되듯 선명해진다
+  const anims = els.flatMap((el, i) => {
+    const [x, y, a] = spot[i], ty = (y * .84 + .015) * H, d = 250 + i * 190;
+    return [
+      el.animate([
+        { opacity: 0, filter: 'blur(5px)', transform: `translate(${x * W}px,${ty - 18}px) rotate(${a - 3}deg) scale(1.08)` },
+        { opacity: 1, filter: 'blur(0)', transform: `translate(${x * W}px,${ty}px) rotate(${a}deg) scale(1)` }],
+        { duration: 700, delay: d, easing: ease, fill: 'both' }),
+      el.querySelector('img').animate([
+        { filter: 'sepia(.75) saturate(.5) brightness(1.25) contrast(.8)' },
+        { filter: 'sepia(.15) saturate(.9) brightness(1.03) contrast(.95)' }],
+        { duration: 1600, delay: d, easing: 'ease-out', fill: 'both' })];
   });
-  box.querySelector('p').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 2700, fill: 'forwards' });
+  box.querySelector('p').animate([
+    { opacity: 0, filter: 'blur(4px)', transform: 'translateY(12px)' },
+    { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 700, delay: 2700, easing: ease, fill: 'forwards' });
   let done = false;
   const end = () => {
     if (done) return; done = true;
-    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease', fill: 'forwards' }).onfinish = () => box.remove();
-    document.body.classList.remove('lock'); showCover();
-    // 표지 사진 줌아웃을 지금부터 시작
-    const img = document.querySelector('.cover img'); img.style.animation = 'none'; img.offsetWidth; img.style.animation = '';
+    // ③ 사진들이 가운데에서 바깥으로 살짝 물러나며 흐려지고, 그 뒤로 표지가 드러난다
+    els.forEach((el, i) => {
+      const [x, , a] = spot[i], ty = (spot[i][1] * .84 + .015) * H;
+      el.animate([
+        { opacity: 1, filter: 'blur(0)', transform: `translate(${x * W}px,${ty}px) rotate(${a}deg) scale(1)` },
+        { opacity: 0, filter: 'blur(6px)', transform: `translate(${x * W * 1.35}px,${ty * 1.35}px) rotate(${a * 1.4}deg) scale(1.06)` }],
+        { duration: 800, delay: Math.hypot(x, spot[i][1]) * 160, easing: ease, fill: 'forwards' });
+    });
+    box.querySelector('p').animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(4px)' }], { duration: 300, fill: 'forwards' });
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = () => box.remove();
+    setTimeout(() => {
+      document.body.classList.remove('lock'); showCover();
+      const img = document.querySelector('.cover img'); img.style.animation = 'none'; img.offsetWidth; img.style.animation = '';
+    }, 300);
   };
-  const t = setTimeout(end, 4500);
+  const t = setTimeout(end, 4700);
   box.onclick = () => { clearTimeout(t); anims.forEach(a => a.finish()); end(); };
 }
 intro();
