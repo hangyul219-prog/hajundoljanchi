@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f6f1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 :root{--rose:#b0706a;--paper:#f6f1e8;--ink:#2b2723;--soft:#554d46;--line:#e3dacb;--mint:#47705f;--mint-bg:#e4efe9;}
@@ -25,9 +25,9 @@ body{max-width:480px;margin:0 auto;background:var(--paper);color:var(--ink);
 .ui{font-family:'Pretendard Variable',Pretendard,sans-serif}
 section{padding:56px 32px;text-align:center;position:relative}
 h2{font-size:15px;letter-spacing:.2em;color:var(--mint);font-weight:400;margin-bottom:28px}
-.en{font-family:'Cormorant Garamond',serif;font-weight:500}
+.en{font-family:'Gowun Batang',serif;font-weight:700}
 /* 섹션 머리: 작은 영문 라벨 → 한글 제목 */
-.eyebrow{display:block;font:500 12px/1 'Cormorant Garamond',serif;letter-spacing:.32em;color:var(--soft);margin-bottom:10px;text-transform:uppercase}
+.eyebrow{display:block;font:400 13px/1 'Gowun Batang',serif;letter-spacing:.24em;color:var(--soft);margin-bottom:10px;text-transform:uppercase}
 
 /* 표지: 사진이 화면 전체, 글씨는 사진 위 */
 .cover{padding:0;height:100svh;min-height:560px;overflow:hidden;color:#fff;text-align:left}
@@ -36,13 +36,13 @@ h2{font-size:15px;letter-spacing:.2em;color:var(--mint);font-weight:400;margin-b
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,24,20,0) 30%,rgba(30,24,20,.35) 52%,rgba(30,24,20,.72))}
 @keyframes kb{to{transform:scale(1)}}
 .cover .title{position:absolute;z-index:1;left:28px;right:28px;bottom:calc(50px + env(safe-area-inset-bottom));text-shadow:0 1px 4px rgba(0,0,0,.35)}
-.cover .big{font-size:46px;line-height:1.02;letter-spacing:.02em;text-transform:uppercase;margin-bottom:22px}
+.cover .big{font-size:44px;line-height:1.08;letter-spacing:0;text-transform:uppercase;margin-bottom:22px}
 .cover .big span{display:block}
 .cover .big span+span{padding-left:.9em}
 .cover .big i{font-style:normal;display:inline-block;width:.8em;height:1px;background:#fff;vertical-align:.3em;margin-right:.25em;opacity:.85}
 .cover h1{font-size:21px;font-weight:700;line-height:1.5;letter-spacing:-.01em}
 .cover .when{font-size:15px;line-height:1.6;opacity:.9;margin-top:4px}
-.cover .labels{display:flex;justify-content:space-between;margin-top:26px;font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.3em;opacity:.85}
+.cover .labels{display:flex;justify-content:space-between;margin-top:26px;font:400 13px/1 'Gowun Batang',serif;letter-spacing:.14em;opacity:.9}
 .cover .rv{transition-duration:1.2s}
 .cover .big.rv{transition-delay:.3s}.cover h1.rv{transition-delay:.7s}.cover .when.rv{transition-delay:.9s}.cover .labels.rv{transition-delay:1.1s}
 
@@ -91,10 +91,10 @@ body.lock{overflow:hidden}
 .cal td.on span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;font-weight:600}
 .cal tr:last-child td{padding-bottom:8px}
 .cd{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:28px}
-.cd div{min-width:46px}
-.cd b{display:block;font:500 30px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
-.cd small{display:block;font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.22em;color:var(--soft);margin-bottom:8px}
-.cd i{font:500 22px/1 'Cormorant Garamond',serif;font-style:normal;color:var(--line);padding-bottom:4px}
+.cd div{min-width:52px}
+.cd b{display:block;font:400 28px/1 'Gowun Batang',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.cd small{display:block;font:400 13px/1 'Gowun Batang',serif;letter-spacing:.08em;color:var(--soft);margin-bottom:8px}
+.cd i{font:400 20px/1 'Gowun Batang',serif;font-style:normal;color:var(--line);padding-bottom:4px}
 .cdtext{margin-top:16px;font-size:16px;color:var(--soft)}
 .cdtext b{color:var(--mint);font-weight:700}
 .btns{display:grid;gap:10px;margin-top:32px}
