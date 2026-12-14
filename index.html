@@ -165,7 +165,6 @@ const INFO = {
   baby: '하준',
   title: '하준이 첫 돌잔치',
   start: '2027-01-17T12:00',
-  end: '2027-01-17T14:00',   // 끝나는 시각은 캘린더용 (2시간으로 가정)
   place: '도원스타일 목동점',
   address: '서울 양천구 목동동로 257',
   floor: '현대백화점 목동점 6층',
@@ -201,9 +200,6 @@ const INFO = {
   <table class="cal rv" id="cal" aria-label="달력"></table>
   <div class="cd rv" id="cd" hidden aria-hidden="true"></div>
   <p class="cdtext rv" id="cdtext" hidden></p>
-  <div class="ui rv" id="calBtns" hidden>
-    <div class="btns"><a class="btn main" id="icsBtn" download="hajun_dol.ics" data-t="btnCal">내 일정에 저장하기</a></div>
-  </div>
 </section>
 
 <section class="map">
@@ -247,17 +243,6 @@ const INFO = {
 
 <script>
 // 날짜·캘린더·지도 로직. 시각은 'YYYY-MM-DDTHH:MM' (한국 시간) 문자열로 받는다.
-const stamp = s => s.replace(/[-:]/g, '') + '00';
-const icsEsc = s => s.replace(/[\\;,]/g, m => '\\' + m);
-
-function icsText(i) {
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hajun-dol//KO', 'BEGIN:VEVENT',
-    'UID:' + stamp(i.start) + '@hajun-dol', 'DTSTAMP:' + stamp(i.start) + 'Z',
-    'DTSTART;TZID=Asia/Seoul:' + stamp(i.start), 'DTEND;TZID=Asia/Seoul:' + stamp(i.end),
-    'SUMMARY:' + icsEsc(i.title), 'LOCATION:' + icsEsc(i.place + ', ' + i.address),
-    'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
-}
-
 function mapUrls(i) {
   const a = encodeURIComponent(i.address);
   return { naver: 'https://map.naver.com/p/search/' + a,
@@ -284,7 +269,7 @@ function countdown(startISO, nowMs) {
   return { d: Math.floor(r / 24), h: r % 24, m, s };
 }
 
-if (typeof module !== 'undefined') module.exports = { icsText, mapUrls, monthGrid, countdown };
+if (typeof module !== 'undefined') module.exports = { mapUrls, monthGrid, countdown };
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -324,10 +309,6 @@ function render(I) {
       .map(w => '<tr>' + w.map(n => n === day ? `<td class="on"><span>${n}</span></td>` : `<td>${n || ''}</td>`).join('') + '</tr>').join('');
     tick();
   } else $('cal').hidden = true;
-  $('calBtns').hidden = !I.start;
-  if (I.start) {
-    $('icsBtn').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText(I));
-  }
   $('place').textContent = blank(I.place);
   $('addr').innerHTML = `${blank(I.address)}<br>${I.floor || ''}`;
   const m = mapUrls(I);
