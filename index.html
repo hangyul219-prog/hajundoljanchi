@@ -94,6 +94,13 @@ body.lock{overflow:hidden}
 .book .leaf .back{transform:rotateY(180deg);background:#ebe3d5}
 .book .leaf>div::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(60,45,30,.28),rgba(60,45,30,0) 60%);opacity:var(--dk,0)}
 .book .leaf .back::after{background:linear-gradient(to right,rgba(60,45,30,.25),rgba(60,45,30,0) 70%)}
+/* 사진 네 귀퉁이를 종이 고정지로 끼워 둔 모습 (제미나이 그림 하나를 뒤집어 네 곳에 씀) */
+.book .cn{position:absolute;inset:7% 8% 12%;pointer-events:none}
+.book .cn b{position:absolute;width:17%;aspect-ratio:357/360;margin:-2.2%;background:url(img/corner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1.5px rgba(70,55,40,.28))}
+.book .cn b:nth-child(1){left:0;top:0}
+.book .cn b:nth-child(2){right:0;top:0;transform:scaleX(-1)}
+.book .cn b:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}
+.book .cn b:nth-child(4){right:0;bottom:0;transform:scale(-1)}
 .book .num{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.1em}
 .book .lid{position:absolute;inset:0;transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.45,0,.2,1),opacity .5s ease-out 1s;z-index:2}
 .book .lid .peek{position:absolute;left:31%;top:31.5%;width:37.5%;height:21%;object-fit:cover;object-position:50% 25%}
@@ -238,8 +245,8 @@ const INFO = {
 <section class="album" style="overflow:hidden">
   <span class="eyebrow rv">Gallery</span>
   <div class="book rv" id="album" role="region" aria-label="하준이 사진 앨범">
-    <div class="pages" id="pages"><img class="pg" id="pg" alt="하준이 사진"><p class="num" id="anum"><span class="odo" id="anumv"></span> / <span id="anumn"></span></p></div>
-    <div class="leaf" id="leaf"><div class="front"><img class="pg" alt=""></div><div class="back"></div></div>
+    <div class="pages" id="pages"><img class="pg" id="pg" alt="하준이 사진"><i class="cn" aria-hidden="true"><b></b><b></b><b></b><b></b></i><p class="num" id="anum"><span class="odo" id="anumv"></span> / <span id="anumn"></span></p></div>
+    <div class="leaf" id="leaf"><div class="front"><img class="pg" alt=""><i class="cn" aria-hidden="true"><b></b><b></b><b></b><b></b></i></div><div class="back"></div></div>
     <div class="lid" aria-hidden="true"><img class="peek" src="img/f13.webp" alt="" loading="lazy"><img src="img/album.webp" alt="" loading="lazy"></div>
   </div>
   <p class="album-hint">옆으로 넘기거나 눌러서 크게 보세요</p>
