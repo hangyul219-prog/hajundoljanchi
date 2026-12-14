@@ -83,7 +83,7 @@ body.lock{overflow:hidden}
 #lb .n{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;color:#e9e2d6;font-size:15px;letter-spacing:.1em}
 #lb .x{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));min-width:48px;min-height:48px;color:#e9e2d6;font-size:15px;background:none;border:0}
 /* 앨범: 표지가 열리고 사진이 한 장씩 넘어간다 */
-.book{position:relative;width:min(84vw,340px);aspect-ratio:800/1032;margin:22px auto 0;perspective:1400px}
+.book{position:relative;width:min(84vw,340px);aspect-ratio:800/1032;margin:22px auto 0;perspective:2600px}
 .book .pages{touch-action:pan-y;position:absolute;inset:1.5% 1% 1% 2.5%;background:#f3ede2;box-shadow:0 10px 24px rgba(70,55,40,.16);overflow:hidden;cursor:zoom-in}
 .book .pg{position:absolute;inset:7% 8% 12%;width:84%;height:81%;object-fit:cover;display:block}
 .book .pages::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(60,45,30,.35),rgba(60,45,30,0) 45%);opacity:var(--sh,0);pointer-events:none}
@@ -405,9 +405,11 @@ const FULL = ['img/f00.webp', 'img/f01.webp', 'img/f02.webp', 'img/f03.webp', 'i
   pages.addEventListener('touchstart', e => { if (busy) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dir = 0; moved = false; stop(); }, { passive: true });
   pages.addEventListener('touchmove', e => {
     if (x0 == null || still) return;
-    const d = e.touches[0].clientX - x0;
+    const d = e.touches[0].clientX - x0, dy = Math.abs(e.touches[0].clientY - y0);
+    // 처음 움직임이 옆쪽이면 바로 스크롤을 막는다. 늦게 막으면 화면이 몇 px 움직였다 멈춰 덜컹거린다
+    if (!dir && Math.abs(d) > dy) e.preventDefault();
     // 위아래 스크롤 중에는 페이지를 들지 않는다
-    if (!dir && Math.abs(d) > 8 && Math.abs(d) > Math.abs(e.touches[0].clientY - y0)) { dir = d < 0 ? 1 : -1; busy = true; dir > 0 ? startNext() : startPrev(); }
+    if (!dir && Math.abs(d) > 8 && Math.abs(d) > dy) { dir = d < 0 ? 1 : -1; busy = true; dir > 0 ? startNext() : startPrev(); }
     if (!dir) return; moved = true;
     e.preventDefault(); // 옆으로 넘기는 중에는 화면이 위아래로 스크롤되지 않게 한다
     a = dir > 0 ? Math.max(-180, Math.min(0, d / W() * 180)) : Math.max(-180, Math.min(0, -180 + d / W() * 180));
