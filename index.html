@@ -58,7 +58,9 @@ h2{font-size:15px;letter-spacing:.2em;color:var(--mint);font-weight:400;margin-b
 .photos{padding:8px 0 40px}
 /* 제미나이가 그린 종이 액자(img/frame.webp)를 사진 위에 얹는다. inset = 액자 창 위치 */
 .framed{position:relative;aspect-ratio:3/4;width:94%;margin:0 auto;filter:drop-shadow(0 6px 12px rgba(70,55,40,.13))}
-.framed img{position:absolute;inset:15.9% 19.8%;width:60.4%;height:68.2%;object-fit:cover;display:block}
+.framed .win{position:absolute;inset:15.9% 19.8%;overflow:hidden}
+/* 깊이감: 스크롤하면 사진이 액자보다 조금 늦게 움직인다 (designbookmark Parallax ticket의 층 분리 기법) */
+.framed img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(var(--py,0)) scale(1.1)}
 .framed::after{content:"";position:absolute;inset:0;background:url(img/frame.webp) center/100% 100% no-repeat;pointer-events:none}
 .framed.flip::after{transform:scaleX(-1)}
 
@@ -109,13 +111,21 @@ body.lock{overflow:hidden}
 .cal th{font-weight:500;font-size:13px;color:var(--soft);padding:16px 0 10px}
 .cal td{height:40px;text-align:center}
 .cal th:first-child,.cal td:first-child{color:var(--rose)}
-.cal td.on span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;font-weight:600}
+.cal td.on span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;font-weight:600;
+  transform:scale(.3);opacity:0;transition:transform .6s cubic-bezier(.2,0,0,1) .5s,opacity .3s ease-out .5s}
+.cal.in td.on span{transform:none;opacity:1}
 .cal tr:last-child td{padding-bottom:8px}
 .cd{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:28px}
 .cd div{min-width:52px}
-.cd b{display:block;font:400 28px/1 'Gowun Batang',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.cd b{display:flex;justify-content:center;font:400 28px/1 'Gowun Batang',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+/* 굴러가는 글자 (designbookmark Odometer·Copy button 기법): 칸마다 위아래로 굴러 바뀌고, 위아래 끝은 흐려져 원통처럼 보인다 */
+.odo{display:inline-flex;align-items:center;height:1.32em;overflow:hidden;vertical-align:middle;
+  -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.odo .cl{position:relative;display:block;line-height:1}
+.odo .cl i{display:block;font-style:normal;white-space:pre}
+.odo .cl i+i{position:absolute;left:0;right:0;top:0;text-align:center}
 .cd small{display:block;font:400 13px/1 'Gowun Batang',serif;letter-spacing:.08em;color:var(--soft);margin-bottom:8px}
-.cd i{font:400 20px/1 'Gowun Batang',serif;font-style:normal;color:var(--line);padding-bottom:4px}
+.cd>i{font:400 20px/1 'Gowun Batang',serif;font-style:normal;color:var(--line);padding-bottom:4px}
 .cdtext{margin-top:16px;font-size:16px;color:var(--soft)}
 .cdtext b{color:var(--mint);font-weight:700}
 .btns{display:grid;gap:10px;margin-top:32px}
@@ -125,7 +135,7 @@ body.lock{overflow:hidden}
   border:solid transparent;border-width:9px 14px;border-image:url(img/btn.webp) 40 60 fill / 9px 14px stretch;
   color:var(--ink);font:inherit;font-size:16px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
   filter:drop-shadow(0 2px 3px rgba(70,55,40,.12));transition:transform .15s}
-.btn:active,.contact a:active{transform:scale(.97)}
+.btn:active,.contact a:active{transform:scale(.96)}
 .btn.main{border-image-source:url(img/btn_main.webp);color:#fff;font-size:17px;font-weight:600}
 .sublink{display:inline-block;margin-top:14px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:6px}
 .contact{display:grid;gap:10px;margin-top:20px}
@@ -140,7 +150,7 @@ body.lock{overflow:hidden}
 
 /* 마무리: 화면 가득한 사진이 종이로 녹아든다 */
 .last{padding:0;height:92svh;min-height:540px;overflow:hidden}
-.last img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.last img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;transform:translateY(var(--py,0)) scale(1.12);transform-origin:50% 12%}
 .last::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,var(--paper),rgba(246,241,232,0) 14%,rgba(246,241,232,0) 86%,var(--paper))}
 .last p{position:absolute;z-index:2;left:28px;right:28px;bottom:52px;color:#fff;font-size:20px;line-height:1.7;text-align:left;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .last .eyebrow{color:#fff;opacity:.85;margin-bottom:14px}
@@ -155,7 +165,16 @@ body.lock{overflow:hidden}
 
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1;transform:none;transition:none}.cover img{animation:none;transform:none}}
+/* 인사말: 낱말이 차례로 떠오르며 또렷해진다 (designbookmark Streaming reply 기법) */
+.words.rv{opacity:1;transform:none}
+.words .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(3px);
+  transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,0,0,1),filter .7s ease-out;transition-delay:calc(var(--i) * 32ms)}
+.words.in .w{opacity:1;transform:none;filter:none}
+/* 맺음말: 읽는 속도로 한 낱말씩 진해진다 (designbookmark Read along 기법) */
+.read .w{color:#c4b8a6;transition:color .5s ease-out;transition-delay:calc(var(--i) * 220ms + .6s)}
+.read.in .w{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1;transform:none;transition:none}.cover img{animation:none;transform:none}
+  .words .w,.cal td.on span{opacity:1;transform:none;filter:none;transition:none}.read .w{color:var(--ink);transition:none}}
 </style>
 </head>
 <body>
@@ -186,11 +205,11 @@ const INFO = {
 <section class="greet">
   <span class="eyebrow rv">Greeting</span>
   <img class="sprig rv" src="img/sprig.webp" alt="" aria-hidden="true">
-  <p class="rv" data-t="greeting">열 달의 기다림 끝에 품에 안긴 아이가<br>어느덧 첫 번째 생일을 맞이했습니다.<br><br>늘 아껴주시고 사랑해주신 덕분에<br>하준이가 밝고 건강하게 자랐습니다.<br><br>감사의 마음을 담아 식사 자리를 마련했으니<br>오셔서 함께 축복해 주시면 기쁘겠습니다.</p>
+  <p class="rv words" data-t="greeting">열 달의 기다림 끝에 품에 안긴 아이가<br>어느덧 첫 번째 생일을 맞이했습니다.<br><br>늘 아껴주시고 사랑해주신 덕분에<br>하준이가 밝고 건강하게 자랐습니다.<br><br>감사의 마음을 담아 식사 자리를 마련했으니<br>오셔서 함께 축복해 주시면 기쁘겠습니다.</p>
 </section>
 
 <div class="photos">
-  <div class="framed rv"><img src="img/hero.webp" alt="하이체어에서 활짝 웃는 하준이" loading="lazy"></div>
+  <div class="framed rv"><div class="win"><img src="img/hero.webp" alt="하이체어에서 활짝 웃는 하준이" loading="lazy" data-depth="14"></div></div>
 </div>
 
 <section class="date">
@@ -207,7 +226,7 @@ const INFO = {
   <h2 class="ui rv" data-t="hMap">오시는 길</h2>
   <p class="place rv" id="place"></p>
   <p class="addr rv" id="addr"></p>
-  <div class="btns ui rv"><button class="btn" id="copyBtn" data-t="btnCopy">주소 복사하기</button></div>
+  <div class="btns ui rv"><button class="btn" id="copyBtn" data-t="btnCopy"><span class="odo" id="copyLbl">주소 복사하기</span></button></div>
   <div class="btns three ui rv">
     <a class="btn" id="naver" target="_blank" rel="noopener">네이버지도</a>
     <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
@@ -219,7 +238,7 @@ const INFO = {
 <section class="album" style="overflow:hidden">
   <span class="eyebrow rv">Gallery</span>
   <div class="book rv" id="album" role="region" aria-label="하준이 사진 앨범">
-    <div class="pages" id="pages"><img class="pg" id="pg" alt="하준이 사진"><p class="num" id="anum"></p></div>
+    <div class="pages" id="pages"><img class="pg" id="pg" alt="하준이 사진"><p class="num" id="anum"><span class="odo" id="anumv"></span> / <span id="anumn"></span></p></div>
     <div class="leaf" id="leaf"><div class="front"><img class="pg" alt=""></div><div class="back"></div></div>
     <div class="lid" aria-hidden="true"><img class="peek" src="img/f13.webp" alt="" loading="lazy"><img src="img/album.webp" alt="" loading="lazy"></div>
   </div>
@@ -228,11 +247,11 @@ const INFO = {
 </section>
 
 <section class="last">
-  <img src="img/window2.webp" alt="창밖을 바라보는 하준이" loading="lazy">
+  <img src="img/window2.webp" alt="창밖을 바라보는 하준이" loading="lazy" data-depth="-50">
 </section>
 
 <section class="end">
-  <p class="rv" data-t="closing">하준이를 사랑해 주셔서 감사합니다.</p>
+  <p class="rv words read" data-t="closing">하준이를 사랑해 주셔서 감사합니다.</p>
   <p class="parents ui rv" id="parents"></p>
   <div class="contact ui rv" id="contact"></div>
 </section>
@@ -290,6 +309,33 @@ function toast(msg) {
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800);
 }
 
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 글자를 굴려 바꾼다. up: 옛 글자가 위로 나가고 새 글자가 아래에서 들어옴. ripple: 칸마다 따로 구르며 오른쪽 칸부터 차례로(자리올림처럼)
+function roll(el, next, up = true, ripple = false) {
+  next = String(next);
+  const prev = el.dataset.v;
+  el.dataset.v = next;
+  const per = ripple && prev != null && prev.length === next.length;
+  const parts = per ? [...next] : [next];
+  if (RM || prev == null || el.children.length !== parts.length) {
+    el.innerHTML = parts.map(c => `<span class="cl"><i>${c}</i></span>`).join(''); return;
+  }
+  const d = up ? 1.2 : -1.2;
+  parts.forEach((c, k) => {
+    const cell = el.children[k];
+    while (cell.children.length > 1) cell.firstElementChild.remove(); // 빠르게 연달아 바뀌면 나가던 글자는 바로 치운다
+    const old = cell.firstElementChild;
+    if (old.textContent === c) return;
+    const nu = document.createElement('i'); nu.textContent = c; cell.append(nu);
+    old.style.position = 'absolute'; old.style.left = old.style.right = old.style.top = '0'; old.style.textAlign = 'center';
+    nu.style.position = 'static';
+    const o = { duration: 560, delay: (parts.length - 1 - k) * 70, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' };
+    nu.animate([{ transform: `translateY(${d}em)`, opacity: 0, filter: 'blur(2px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], o);
+    old.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: `translateY(${-d}em)`, opacity: 0, filter: 'blur(2px)' }], { ...o, fill: 'forwards' })
+      .onfinish = () => old.remove();
+  });
+}
+
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
     // 카톡 인앱 등 clipboard API가 막힌 곳
@@ -323,13 +369,21 @@ function tick() {
   const c = countdown(INFO.start, Date.now());
   $('cd').hidden = !c; $('cdtext').hidden = false;
   if (!c) { $('cdtext').innerHTML = '하준이의 첫 번째 생일을 함께 축복해 주셔서 감사합니다.'; return; }
-  $('cd').innerHTML = [['DAYS', c.d], ['HOUR', pad(c.h)], ['MIN', pad(c.m)], ['SEC', pad(c.s)]]
-    .map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('<i>:</i>');
+  const v = [c.d, pad(c.h), pad(c.m), pad(c.s)];
+  if (!$('cd0')) $('cd').innerHTML = ['DAYS', 'HOUR', 'MIN', 'SEC'].map((k, i) => `<div><small>${k}</small><b class="odo" id="cd${i}"></b></div>`).join('<i>:</i>');
+  // 화면에 들어오기 전에는 0으로 두었다가, 보이면 실제 숫자로 굴러간다
+  const shown = $('cd').classList.contains('in');
+  v.forEach((x, i) => roll($('cd' + i), shown ? x : String(x).replace(/\d/g, '0'), false, true));
   $('cdtext').innerHTML = c.d > 0 ? `하준이의 첫 번째 생일까지 <b>${c.d}일</b> 남았습니다.` : '오늘, 하준이가 첫 번째 생일을 맞이했습니다.';
   setTimeout(tick, 1000 - Date.now() % 1000);
 }
 
-$('copyBtn').onclick = async () => toast((await copyText(INFO.address + ' ' + INFO.floor)) ? '주소가 복사되었습니다.' : '길게 눌러 복사해 주세요');
+roll($('copyLbl'), '주소 복사하기');
+$('copyBtn').onclick = async () => {
+  if (!(await copyText(INFO.address + ' ' + INFO.floor))) { toast('길게 눌러 복사해 주세요'); return; }
+  roll($('copyLbl'), '복사되었습니다');
+  clearTimeout(roll.h); roll.h = setTimeout(() => roll($('copyLbl'), '주소 복사하기', false), 2000);
+};
 render(INFO);
 
 // 펼침 연출: 카톡 캡처에서 오린 사진(신생아 → 10개월). 흐려서 작게만 쓴다
@@ -343,7 +397,8 @@ const FULL = ['img/f00.webp', 'img/f01.webp', 'img/f02.webp', 'img/f03.webp', 'i
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, timer = null, seen = false, busy = false, visible = false;
   // 다음·이전 장은 미리 불러 둬서 넘길 때 비지 않게 한다
-  const setBase = i => { cur = (i + n) % n; pg.src = FULL[cur]; anum.textContent = `${cur + 1} / ${n}`;
+  $('anumn').textContent = n;
+  const setBase = i => { const fwd = (i - cur + n) % n <= n / 2; cur = (i + n) % n; pg.src = FULL[cur]; roll($('anumv'), cur + 1, fwd, true);
     [cur + 1, cur - 1].forEach(k => { new Image().src = FULL[(k + n) % n]; }); };
   // a: 0(펼쳐 놓임) → -180(완전히 넘어감). 넘어가는 동안 앞면은 어두워지고 아래 페이지에 그림자가 진다
   const setAngle = a => {
@@ -480,6 +535,27 @@ function intro() {
 }
 intro();
 
+// 낱말마다 감싸서 차례(--i)를 매긴다
+document.querySelectorAll('.words').forEach(p => {
+  let i = 0;
+  p.innerHTML = p.innerHTML.split(/(<br>)/).map(s => s === '<br>' ? s : s.split(' ').map(w => w && `<span class="w" style="--i:${i++}">${w}</span>`).join(' ')).join('');
+});
+// 스크롤 깊이: 화면 가운데를 지날 때를 기준으로 사진이 data-depth px만큼 어긋난다
+{
+  const els = [...document.querySelectorAll('[data-depth]')];
+  let q = 0;
+  const upd = () => {
+    q = 0;
+    const vh = innerHeight;
+    els.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect(), dp = +el.dataset.depth;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      // 양수: 가운데 기준 ±dp. 음수: 들어올 때 dp → 나갈 때 0 (위쪽 여백 없는 사진용)
+      el.style.setProperty('--py', (dp > 0 ? -p * dp : (p + 1) / 2 * dp).toFixed(1) + 'px');
+    });
+  };
+  if (!RM) { addEventListener('scroll', () => { q ||= requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd(); }
+}
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { rootMargin: '0px 0px -10% 0px' });
